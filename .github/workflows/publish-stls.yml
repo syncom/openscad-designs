@@ -13,7 +13,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: 'Checkout repository'
-        uses: actions/checkout@v4.1.1
+        # v6.0.2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - name: "Install OpenSCAD"
         run: |
           set -euxo pipefail
@@ -23,8 +24,8 @@ jobs:
           openscad --version
       - name: 'Get all changed OpenScad files'
         id: changed-scad-files
-        # v45.0.5
-        uses: tj-actions/changed-files@bab30c2299617f6615ec02a68b9a40d10bd21366
+        # v47.0.6
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96
         with:
           files: '**.scad'
       - name: 'STL build'
@@ -42,8 +43,8 @@ jobs:
           done
           ls -l build_out/*.stl
       - name: 'Release to GitHub Releases'
-        # v1.11.1
-        uses: ncipollo/release-action@4c75f0f2e4ae5f3c807cf0904605408e319dcaac
+        # v1.21.0
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd
         with:
           tag: stl
           name: 'STL Exports'
